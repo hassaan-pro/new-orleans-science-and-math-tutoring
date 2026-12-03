@@ -113,6 +113,7 @@
 
   /* Marquee ticker: purple full-bleed strip */
   .ticker{ background:var(--purple); color:#fff; overflow:hidden; margin-top:34px; transform:rotate(0deg); padding:13px 16px; }
+  @media (max-width:640px){ .ticker{ margin-top:24px; padding:8px 12px; } .ticker-group{ font-size:14px; } .ticker-group span{ padding:0 10px; } .ticker-track{ animation-duration:30s; } }
   .ticker-track{ display:flex; width:max-content; animation:ticker-move 36s linear infinite; }
   .ticker:hover .ticker-track{ animation-play-state:paused; }
   .ticker-group{ display:flex; align-items:center; gap:0; padding:13px 0; white-space:nowrap; font-family:"Baloo 2", sans-serif; font-weight:700; font-size:16.5px; letter-spacing:.02em; }
