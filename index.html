@@ -112,7 +112,7 @@
   .hero-badge b{ color:var(--mustard); }
 
   /* Marquee ticker: purple full-bleed strip */
-  .ticker{ background:var(--purple); color:#fff; overflow:hidden; margin-top:34px; transform:rotate(0deg); padding:13px 16px; }
+  .ticker{ background:var(--purple); color:#fff; overflow:hidden; margin-top:34px; transform:rotate(0deg); padding:13px 16px; -webkit-mask-image:linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image:linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
   @media (max-width:640px){ .ticker{ margin-top:24px; padding:8px 12px; } .ticker-group{ font-size:14px; } .ticker-group span{ padding:0 10px; } .ticker-track{ animation-duration:30s; } }
   .ticker-track{ display:flex; width:max-content; animation:ticker-move 36s linear infinite; }
   .ticker:hover .ticker-track{ animation-play-state:paused; }
