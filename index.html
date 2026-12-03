@@ -25,7 +25,8 @@
   body{ margin:0; font-family:"Nunito", system-ui, sans-serif; background:var(--white); color:var(--ink); line-height:1.6; font-size:17px; }
   img{ max-width:100%; display:block; }
   a{ color:var(--purple-dark); }
-  .display, h1, h2, h3{ font-family:"Baloo 2", "Nunito", sans-serif; }
+  .display, h1, h2, h3{ font-family:"Baloo 2", "Nunito", sans-serif; text-wrap:balance; }
+  p{ text-wrap:pretty; }
   :focus-visible{ outline:3px solid var(--coral); outline-offset:2px; border-radius:8px; }
   .word-purple{ color:var(--purple); }
   .word-coral{ color:var(--coral-dark); }
@@ -37,7 +38,7 @@
   .site-head-inner{ position:relative; max-width:1180px; margin:0 auto; background:var(--white); border:1px solid var(--line); border-radius:999px; padding:8px 10px 8px 16px; display:flex; align-items:center; gap:14px; box-shadow:0 10px 30px rgba(74,8,184,.12); }
   .brand{ display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink); min-width:0; }
   .brand-name{ font-family:"Baloo 2", sans-serif; font-weight:800; letter-spacing:.02em; line-height:1; font-size:16.5px; white-space:nowrap; }
-  .brand-sub{ font-size:8px; letter-spacing:.24em; color:var(--purple-dark); font-weight:900; margin-top:4px; white-space:nowrap; }
+  .brand-sub{ font-size:11px; letter-spacing:.16em; color:var(--purple-dark); font-weight:900; margin-top:4px; white-space:nowrap; }
   .head-nav{ margin-left:auto; display:flex; align-items:center; gap:2px; }
   .head-nav a{ color:var(--ink); text-decoration:none; font-weight:800; font-size:14.5px; padding:9px 11px; border-radius:999px; white-space:nowrap; }
   .head-nav a:hover{ background:var(--lav); color:var(--purple-dark); }
@@ -50,7 +51,7 @@
     .head-nav a{ padding:12px 14px; font-size:16px; }
     .head-cta{ margin:8px 0 0; text-align:center; }
     .menu-btn{ display:block; }
-    .brand-name{ font-size:14.5px; } .brand-sub{ font-size:7px; }
+    .brand-name{ font-size:14.5px; } .brand-sub{ font-size:11px; letter-spacing:.12em; }
   }
 
   /* Pill buttons */
@@ -77,7 +78,6 @@
   @media (max-width:640px){
     html,body{ overflow-x:hidden; }
     .hero-inner{ padding:102px 20px 44px; gap:24px; }
-    .hero-pill{ font-size:12px; line-height:1.4; padding:7px 12px; margin-bottom:14px; white-space:normal; text-align:left; }
     .hero h1{ font-size:clamp(34px,9.5vw,44px); line-height:1.08; max-width:none; }
     .hero-lead{ font-size:16.5px; margin-top:14px; }
     .hero-cta-row{ flex-direction:column; align-items:stretch; margin-top:22px; }
@@ -90,8 +90,6 @@
     .portrait-arch img{ border-radius:140px 140px 20px 20px; }
     .hero-badge{ font-size:13px; padding:11px 16px; }
   }
-  .hero-pill{ display:inline-flex; align-items:center; gap:8px; background:var(--white); border:1px solid var(--line); color:var(--purple-dark); font-weight:900; font-size:13px; letter-spacing:.04em; padding:8px 15px; border-radius:999px; margin-bottom:18px; }
-  .hero-pill .dot{ width:9px; height:9px; border-radius:50%; background:var(--coral); flex:0 0 auto; }
   .hero h1{ font-weight:800; font-size:clamp(42px,5.6vw,68px); line-height:1.08; letter-spacing:-.015em; margin:0; max-width:560px; }
   .hero h1 .hl-mustard{ display:inline-block; padding:0 .18em .08em; border-radius:.22em; line-height:1.08; }
   .hero-lead{ color:var(--ink-soft); font-size:clamp(16.5px,1.8vw,18.5px); margin:18px 0 0; max-width:540px; }
@@ -114,12 +112,11 @@
   .portrait-plate p{ margin:8px auto 0; font-size:15px; color:var(--ink-soft); max-width:440px; }
 
   /* Marquee ticker: purple full-bleed strip */
-  .ticker{ background:var(--purple); color:#fff; overflow:hidden; margin-top:34px; transform:rotate(0deg); }
-  .ticker-track{ display:flex; width:max-content; animation:ticker-move 36s linear infinite; }
-  .ticker:hover .ticker-track{ animation-play-state:paused; }
-  .ticker-group{ display:flex; align-items:center; gap:0; padding:13px 0; white-space:nowrap; font-family:"Baloo 2", sans-serif; font-weight:700; font-size:16.5px; letter-spacing:.02em; }
+  .ticker{ background:var(--purple); color:#fff; overflow:hidden; margin-top:34px; transform:rotate(0deg); padding:13px 16px; }
+  .ticker-track{ display:flex; width:auto; flex-wrap:wrap; justify-content:center; }
+  .ticker-group{ display:flex; align-items:center; gap:0; padding:0; white-space:nowrap; font-family:"Baloo 2", sans-serif; font-weight:700; font-size:16.5px; letter-spacing:.02em; }
   .ticker-group span{ padding:0 16px; }
-  .ticker-group i{ font-style:normal; color:var(--mustard); }
+  .ticker-group i{ font-style:normal; color:#FFE9A8; }
   @keyframes ticker-move{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
 
   /* Layout */
@@ -168,7 +165,7 @@
   .subject-photo img{ width:100%; height:172px; object-fit:cover; }
   .subject-badge{ position:absolute; left:14px; bottom:-15px; font-size:12px; font-weight:900; letter-spacing:.05em; text-transform:uppercase; padding:7px 13px; border-radius:999px; }
   .badge-purple{ background:var(--purple); color:#fff; }
-  .badge-coral{ background:var(--coral); color:#fff; }
+  .badge-coral{ background:var(--coral-dark); color:#fff; }
   .badge-mustard{ background:var(--mustard); color:var(--ink); }
   .subject-body{ padding:30px 22px 22px; display:flex; flex-direction:column; flex:1; }
   .subject-card h3{ font-family:"Baloo 2", sans-serif; font-weight:800; font-size:22px; margin-bottom:6px; }
@@ -191,7 +188,7 @@
   .s-step.c-mustard{ background:var(--mustard-pale); }
   .s-step.c-white{ background:var(--white); border:1px solid var(--line); }
   .s-num{ width:44px; height:44px; border-radius:50%; display:grid; place-items:center; font-family:"Baloo 2", sans-serif; font-weight:800; font-size:19px; color:#fff; margin-bottom:14px; }
-  .n-purple{ background:var(--purple); } .n-coral{ background:var(--coral); color:#fff; } .n-mustard{ background:var(--mustard); color:var(--ink); } .n-dark{ background:var(--purple-ink); }
+  .n-purple{ background:var(--purple); } .n-coral{ background:var(--coral-dark); color:#fff; } .n-mustard{ background:var(--mustard); color:var(--ink); } .n-dark{ background:var(--purple-ink); }
   .s-step h3{ font-family:"Baloo 2", sans-serif; font-weight:800; font-size:20px; }
   .s-step p{ margin:0; color:var(--ink-soft); font-size:15px; }
   .start-strip{ margin-top:18px; background:var(--white); border:1px solid var(--line); border-radius:28px; padding:22px 26px; display:flex; gap:14px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
@@ -248,7 +245,7 @@
   .contact-line{ margin-top:18px; }
   .contact-line a{ color:#fff; font-weight:800; text-decoration:none; font-size:18px; word-break:break-all; }
   .contact-line a:hover{ color:var(--mustard); }
-  .contact-line .cl-label{ font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--mustard); font-weight:900; margin-bottom:2px; }
+  .contact-line .cl-label{ font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:#FFE9A8; font-weight:900; margin-bottom:2px; }
   .book-form{ padding:22px 18px; }
   @media (max-width:560px){ .book-form{ padding:14px 6px; } .book-side{ padding:24px; } }
   .quick-contact{ background:var(--mustard-pale); border:1.5px solid var(--mustard); border-radius:18px; padding:12px 16px; font-size:15px; margin-bottom:20px; color:var(--ink); }
@@ -281,7 +278,7 @@
   footer a{ color:#fff; font-weight:800; }
   footer .f-brand{ display:flex; align-items:center; gap:12px; }
   footer .f-name{ font-family:"Baloo 2", sans-serif; font-weight:800; line-height:1; font-size:19px; color:#fff; }
-  footer .f-sub{ font-size:9px; letter-spacing:.22em; font-weight:900; margin-top:4px; color:var(--mustard); }
+  footer .f-sub{ font-size:11px; letter-spacing:.16em; font-weight:900; margin-top:4px; color:var(--mustard); }
   .footer-skyline{ display:block; width:100%; height:48px; color:var(--mustard); margin-top:26px; opacity:.9; }
   .footer-bar{ background:var(--purple-ink); color:#CFC8EE; text-align:center; font-size:13.5px; padding:14px 16px 16px; }
   .footer-bar strong{ color:var(--mustard); font-family:"Baloo 2", sans-serif; }
@@ -343,7 +340,6 @@
 <div class="hero" id="top">
   <div class="hero-inner">
     <div>
-      <span class="hero-pill"><span class="dot"></span> One-on-one tutoring, in person and online</span>
       <h1>Hard subjects,<br> made <span class="hl-mustard">clear.</span></h1>
       <p class="hero-lead">Personal tutoring in Biology, Chemistry, Physics and Math, plus ACT, SAT and MCAT prep, taught by Shahmeer Hashmat, a Tulane MD/MPH student.</p>
       <div class="hero-cta-row">
@@ -380,15 +376,13 @@
     <div class="ticker-group">
       <span>Biology</span><i>•</i><span>Chemistry</span><i>•</i><span>Physics</span><i>•</i><span>Algebra to Calculus</span><i>•</i><span>ACT prep</span><i>•</i><span>SAT prep</span><i>•</i><span>MCAT prep</span><i>•</i><span>In person in Greater New Orleans</span><i>•</i><span>Online anywhere</span><i>•</i><span>Free 15-minute consultation</span><i>•</i>
     </div>
-    <div class="ticker-group">
-      <span>Biology</span><i>•</i><span>Chemistry</span><i>•</i><span>Physics</span><i>•</i><span>Algebra to Calculus</span><i>•</i><span>ACT prep</span><i>•</i><span>SAT prep</span><i>•</i><span>MCAT prep</span><i>•</i><span>In person in Greater New Orleans</span><i>•</i><span>Online anywhere</span><i>•</i><span>Free 15-minute consultation</span><i>•</i>
-    </div>
   </div>
 </div>
 
 <main>
 
 <section id="why" style="padding-top:44px">
+  <h2>Why families choose Shahmeer</h2>
   <div class="trust-grid">
     <article class="trust-card">
       <div class="trust-ico ico-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9L12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></div>
@@ -421,7 +415,7 @@
     <div>
       <h3>A calmer homework night starts here</h3>
       <p>Your child is bright, but the class moved faster than the understanding. Sessions slow the subject down, rebuild the foundation underneath it, and give your child a way to approach problems on their own, not just finish tonight's assignment.</p>
-      <p class="pull"><span class="hl-mustard">Knowledgeable, patient,</span> and genuinely invested in your child's success.</p>
+      <p class="pull"><span class="hl-mustard">Knowledgeable, patient,</span> and invested in your child's success.</p>
     </div>
     <ul class="clean" style="margin-top:0">
       <li><strong>Subjects:</strong> Biology, Chemistry, Physics, Algebra, Geometry, Precalculus and Calculus</li>
@@ -545,7 +539,7 @@
 
 <section id="how">
   <h2>How a <span class="word-purple">session</span> works</h2>
-  <p class="section-intro">Every session follows the same calm rhythm, so the student always knows what comes next and nothing gets skipped.</p>
+  <p class="section-intro">Every session follows the same rhythm, so the student always knows what comes next and nothing gets skipped.</p>
   <div class="session-steps">
     <article class="s-step c-lav">
       <div class="s-num n-purple">1</div>
@@ -660,7 +654,7 @@
     </details>
     <details>
       <summary>How flexible is scheduling?</summary>
-      <div class="faq-body"><p>Scheduling is flexible and built around school, work and family commitments. Same-day appointments are available when slots are open. In the consultation you will set a regular time that actually fits your week.</p></div>
+      <div class="faq-body"><p>Scheduling is flexible and built around school, work and family commitments. Same-day appointments are available when slots are open. In the consultation you will set a regular time that fits your week.</p></div>
     </details>
     <details>
       <summary>How do I get started?</summary>
@@ -695,7 +689,7 @@
           <div style="font-weight:800; color:#fff">Greater New Orleans, Metairie, Kenner, West Bank, and online</div>
         </div>
       </div>
-      <p style="font-weight:800; margin-top:22px; color:var(--mustard)">Free 15-Minute Introductory Consultation</p>
+      <p style="font-weight:800; margin-top:22px; color:#FFE9A8">Free 15-Minute Introductory Consultation</p>
       <button class="btn btn-ghost-light" id="copyEmailBtn" type="button" style="margin-top:6px">Copy email address</button>
     </div>
     <form class="book-form" id="consultForm" novalidate>
