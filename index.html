@@ -55,11 +55,15 @@
   }
 
   /* Pill buttons */
-  .btn{ appearance:none; border:0; cursor:pointer; border-radius:999px; padding:13px 24px; font-weight:800; font-size:15.5px; min-height:50px; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:inherit; text-align:center; }
+  .btn{ appearance:none; border:0; cursor:pointer; border-radius:999px; padding:13px 24px; font-weight:800; font-size:15.5px; min-height:50px; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:inherit; text-align:center; transition:transform 150ms cubic-bezier(.23,1,.32,1), box-shadow 150ms cubic-bezier(.23,1,.32,1), background 150ms ease, color 150ms ease, border-color 150ms ease; }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn:active{ transform:scale(.97); }
+  .btn .arr{ transition:transform 150ms cubic-bezier(.23,1,.32,1); }
+  .btn:hover .arr{ transform:translateX(3px); }
   .btn-purple{ background:var(--purple); color:#fff; box-shadow:0 8px 20px rgba(107,17,254,.28); }
-  .btn-purple:hover{ background:var(--purple-dark); }
-  .btn-white{ background:var(--white); color:var(--ink); border:1.5px solid var(--line); }
-  .btn-white:hover{ border-color:var(--purple); color:var(--purple-dark); }
+  .btn-purple:hover{ background:var(--purple-dark); box-shadow:0 12px 24px rgba(107,17,254,.32); }
+  .btn-white{ background:var(--white); color:var(--ink); border:1.5px solid var(--line); box-shadow:0 2px 8px rgba(13,13,15,.06); }
+  .btn-white:hover{ border-color:var(--purple); color:var(--purple-dark); box-shadow:0 6px 16px rgba(13,13,15,.08); }
   .btn-mustard{ background:var(--mustard); color:var(--ink); }
   .btn-mustard:hover{ background:#F9D68D; }
   .btn-dark{ background:var(--purple-ink); color:#fff; }
@@ -285,7 +289,12 @@
 
   /* Sticky mobile CTA */
   .sticky-cta{ position:fixed; left:0; right:0; bottom:0; z-index:45; background:var(--white); border-top:1px solid var(--line); padding:10px 14px calc(10px + env(safe-area-inset-bottom)); display:none; gap:8px; box-shadow:0 -8px 24px rgba(74,8,184,.1); }
-  .sticky-cta a{ flex:1; }
+  .sticky-cta a{ flex:1 1 0; min-width:0; }
+  .sticky-cta a:first-child{ flex:1.35 1 0; }
+  .sticky-cta a:last-child{ flex:.85 1 0; }
+  .sticky-cta .btn{ white-space:nowrap; font-size:14px; padding:10px 8px; min-height:48px; }
+  .sticky-cta{ transform:translateY(110%); transition:transform 200ms cubic-bezier(.23,1,.32,1); }
+  .sticky-cta.show{ transform:translateY(0); }
   @media (max-width:700px){ .sticky-cta{ display:flex; } .footer-bar{ padding-bottom:86px; } }
   .toast{ position:fixed; left:50%; bottom:86px; transform:translateX(-50%) translateY(16px); background:var(--purple-ink); color:#fff; padding:12px 19px; border-radius:999px; font-weight:800; font-size:14px; opacity:0; pointer-events:none; transition:.25s; z-index:60; box-shadow:0 10px 30px rgba(29,20,64,.35); max-width:92vw; text-align:center; }
   @media (min-width:701px){ .toast{ bottom:24px; } }
@@ -343,7 +352,7 @@
       <h1>Hard subjects,<br> made <span class="hl-mustard">clear.</span></h1>
       <p class="hero-lead">Personal tutoring in Biology, Chemistry, Physics and Math, plus ACT, SAT and MCAT prep, taught by Shahmeer Hashmat, a Tulane MD/MPH student.</p>
       <div class="hero-cta-row">
-        <a class="btn btn-purple" href="#book">Book my free consultation</a>
+        <a class="btn btn-purple" href="#book">Book my free consultation <span class="arr" aria-hidden="true">&rarr;</span></a>
         <a class="btn btn-white" href="sms:+16016863411">Text Shahmeer</a>
       </div>
       <p class="hero-micro"><strong>Free 15 minutes</strong> · No commitment · Sliding-scale pricing · In person in Greater New Orleans, or online</p>
@@ -532,7 +541,7 @@
         <h3>Not sure which subject, or where to start?</h3>
         <p>That is exactly what the free consultation is for. Fifteen minutes, no commitment, and you leave knowing the plan either way.</p>
       </div>
-      <a class="btn btn-dark" href="#book">Book my free consultation</a>
+      <a class="btn btn-dark" href="#book">Book my free consultation <span class="arr" aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
 </section>
@@ -564,7 +573,7 @@
   </div>
   <div class="start-strip">
     <p>Getting started is simpler: <span>book the free consultation, talk through the need, then start sessions</span> at a rate and schedule agreed up front.</p>
-    <a class="btn btn-purple" href="#book">Book my free consultation</a>
+    <a class="btn btn-purple" href="#book">Book my free consultation <span class="arr" aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
 
@@ -586,7 +595,7 @@
         <li><strong>Patient by design:</strong> one-on-one means the pace follows the student</li>
       </ul>
       <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap">
-        <a class="btn btn-purple" href="#book">Book my free consultation</a>
+        <a class="btn btn-purple" href="#book">Book my free consultation <span class="arr" aria-hidden="true">&rarr;</span></a>
         <a class="btn btn-ghost-dark" href="mailto:neworleansscimat@gmail.com">Email Shahmeer</a>
       </div>
     </div>
@@ -599,7 +608,7 @@
       <h2>Sliding-scale pricing, <span style="color:var(--mustard)">agreed before you start</span></h2>
       <p>Good help should fit the family, not the other way round. Rates slide based on the student's level, the subject and your situation, and your exact rate is agreed in the free consultation, before any paid session. No surprises afterwards.</p>
       <p style="font-weight:800; font-size:19px; color:#fff">Tell us what fits your budget. Pricing slides.</p>
-      <a class="btn btn-mustard" href="#book" style="margin-top:8px">Book my free consultation</a>
+      <a class="btn btn-mustard" href="#book" style="margin-top:8px">Book my free consultation <span class="arr" aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="price-points">
       <div class="price-point"><strong>Free to start</strong><span>The 15-minute introductory consultation costs nothing, with no commitment to continue.</span></div>
@@ -624,7 +633,7 @@
       <h3>Online tutoring, same tutor</h3>
       <p>Full one-on-one sessions online for students outside the area, or for in-person students on weeks when travel does not work. All subjects and test prep are available online.</p>
     </div>
-    <a class="btn btn-purple" href="#book">Book my free consultation</a>
+    <a class="btn btn-purple" href="#book">Book my free consultation <span class="arr" aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
 
@@ -798,7 +807,7 @@
 </footer>
 
 <div class="sticky-cta">
-  <a class="btn btn-purple" href="#book" style="min-height:46px; padding:10px 12px; font-size:14.5px">Book free consultation</a>
+  <a class="btn btn-purple" href="#book" style="min-height:46px; padding:10px 12px; font-size:14.5px">Book my free consultation</a>
   <a class="btn btn-white" href="sms:+16016863411" style="min-height:46px; padding:10px 12px; font-size:14.5px">Text Shahmeer</a>
 </div>
 
@@ -818,6 +827,15 @@
       navigator.clipboard.writeText(text).then(function(){ showToast(doneMsg); }, function(){ showToast(text); });
     } else { showToast(text); }
   }
+
+  var stickyCta = document.querySelector('.sticky-cta');
+  var heroEl = document.querySelector('.hero');
+  function updateSticky(){
+    if (!stickyCta || !heroEl) return;
+    stickyCta.classList.toggle('show', window.scrollY > heroEl.offsetHeight - 120);
+  }
+  window.addEventListener('scroll', updateSticky, { passive: true });
+  updateSticky();
 
   var menuBtn = document.getElementById('menuBtn');
   var headNav = document.getElementById('headNav');
